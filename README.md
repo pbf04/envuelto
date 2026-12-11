@@ -48,3 +48,7 @@ Stack: Next.js 16 (App Router, TypeScript) · Supabase (Auth + Postgres con RLS)
 
 - Cambiar `contactEmail` en `lib/site.ts` por el correo real del proyecto.
 - Revisar el texto legal de `/privacidad`.
+
+## Producción
+
+https://envuelto-three.vercel.app

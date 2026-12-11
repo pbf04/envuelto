@@ -29,7 +29,7 @@ export function RegistroForm() {
       email: email.trim(),
       password,
       options: {
-        emailRedirectTo: `${window.location.origin}/auth/confirm?next=/chat`,
+        emailRedirectTo: `${window.location.origin}/auth/confirm?next=/bienvenida`,
         data: { consentimiento_privacidad: new Date().toISOString(), version_privacidad: "2026-12" },
       },
     });

@@ -175,3 +175,34 @@ p { margin: 0 0 1em; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
+
+/* Onboarding */
+.onboarding h1 { font-size: clamp(1.6rem, 6vw, 2.2rem); }
+.progress { height: 8px; border-radius: 999px; background: var(--paper-2); overflow: hidden; margin: 6px 0; }
+.progress span { display: block; height: 100%; background: var(--wax); border-radius: inherit; transition: width .25s ease; }
+.chips { display: flex; flex-wrap: wrap; gap: 10px; }
+.chip { font: inherit; font-size: 0.95rem; padding: 10px 16px; min-height: 44px; border-radius: 999px; border: 1.5px solid var(--line); background: var(--card); color: var(--ink); cursor: pointer; transition: background .15s ease, border-color .15s ease; }
+.chip:hover { border-color: var(--kraft-dark); }
+.chip[aria-pressed="true"] { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+
+/* Voz */
+.chat-head-right { display: flex; align-items: center; gap: 10px; }
+.voice-toggle { font: inherit; font-size: 0.85rem; padding: 6px 12px; border-radius: 999px; border: 1.5px solid var(--line); background: var(--card); color: var(--ink); cursor: pointer; }
+.voice-toggle[aria-pressed="true"] { border-color: var(--wax); color: var(--wax-dark); }
+.mic { width: 48px; height: 48px; flex: none; border-radius: 50%; border: 1.5px solid var(--ink); background: var(--card); font-size: 1.15rem; cursor: pointer; }
+.mic.on { background: var(--wax); border-color: var(--wax); color: #fffaf2; animation: pulse 1.2s ease-in-out infinite; }
+.mic:disabled { opacity: .5; cursor: not-allowed; }
+.counter.rec { color: var(--wax-dark); font-weight: 600; }
+@keyframes pulse { 0%, 100% { box-shadow: 0 0 0 0 rgba(168, 50, 45, .5); } 50% { box-shadow: 0 0 0 10px rgba(168, 50, 45, 0); } }
+
+/* Tanda de libros envueltos */
+.serie { display: grid; gap: 16px; padding: 4px 0 20px; }
+.serie h2 { margin: 0; text-align: center; }
+.serie > p { text-align: center; margin: 0; }
+.serie-card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px 14px 16px; display: grid; gap: 14px; justify-items: center; box-shadow: 0 6px 16px -10px rgba(0,0,0,.3); }
+.serie-card .parcel { width: 120px; }
+.serie-card .parcel .seal { width: 40px; height: 40px; left: calc(58% - 20px); top: calc(38% - 18px); font-size: 1.05rem; }
+.serie-card .parcel .tag { font-size: 0.8rem; padding: 4px 8px; right: -26px; }
+.serie-card .clues { width: 100%; }
+.serie-card.elegida { border-color: var(--wax); box-shadow: 0 0 0 2px var(--wax); }
+.serie-card.apagada { opacity: .45; }

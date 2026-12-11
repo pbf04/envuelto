@@ -3,7 +3,7 @@ import type { EmailOtpType } from "@supabase/supabase-js";
 import { createClient } from "@/lib/supabase/server";
 
 function safeNext(next: string | null) {
-  return next && next.startsWith("/") && !next.startsWith("//") ? next : "/chat";
+  return next && next.startsWith("/") && !next.startsWith("//") ? next : "/bienvenida";
 }
 
 /** Destino del enlace de confirmación del correo de registro. */

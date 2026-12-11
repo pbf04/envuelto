@@ -9,7 +9,7 @@ export default function Privacidad() {
       <div className="wrap narrow prose">
         <p className="eyebrow">Política de privacidad</p>
         <h1>Tus datos, envueltos con cuidado</h1>
-        <p className="muted small">Última actualización: diciembre de 2026</p>
+        <p className="muted small">Última actualización: 11 de diciembre de 2026</p>
 
         <h2>Quién es el responsable</h2>
         <p>
@@ -21,10 +21,15 @@ export default function Privacidad() {
         <ul>
           <li>Tu correo electrónico y tu contraseña (cifrada; nunca la vemos).</li>
           <li>La fecha en que aceptaste esta política.</li>
+          <li>Tu perfil de lectura, que rellenas al registrarte: géneros, qué buscas en un libro, idioma, longitud, libros o autores favoritos y si quieres voz. Puedes cambiarlo cuando quieras en «Perfil».</li>
           <li>Tus citas: las tres pistas, el estado (propuesta, aceptada o revelada), la fecha y el libro asignado.</li>
           <li>
             Los mensajes de la conversación con el librero se envían al proveedor del modelo de IA para generar las respuestas y elegir
             el libro. <strong>No los guardamos en nuestra base de datos.</strong> Te pedimos que no incluyas datos personales en ellos.
+          </li>
+          <li>
+            Si usas la voz, el audio que grabas con el micrófono (solo cuando pulsas el botón) y las respuestas del librero que se leen en voz alta
+            se envían a ElevenLabs para pasarlos a texto y a voz. No los guardamos nosotros.
           </li>
         </ul>
 
@@ -39,7 +44,8 @@ export default function Privacidad() {
         <ul>
           <li>Supabase: autenticación y base de datos.</li>
           <li>Vercel: alojamiento de la web.</li>
-          <li>El proveedor del modelo de IA (Anthropic): procesa los mensajes de la conversación.</li>
+          <li>El proveedor del modelo de IA (Anthropic): procesa los mensajes de la conversación y tu perfil de lectura.</li>
+          <li>ElevenLabs: convierte tu voz en texto y el texto del librero en voz, solo si usas la voz.</li>
           <li>Nuestro proveedor de correo (SMTP): envía los correos de confirmación y de revelación.</li>
           <li>Open Library solo recibe términos de búsqueda (temas o géneros), nunca tus datos personales.</li>
         </ul>

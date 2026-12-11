@@ -20,6 +20,9 @@ export async function Header() {
             <>
               <Link href="/chat">Charlar</Link>
               <Link href="/estanteria">Mi estantería</Link>
+              <Link href="/bienvenida" className="hide-sm">
+                Perfil
+              </Link>
               <form action="/auth/salir" method="post">
                 <button type="submit" className="link">
                   Salir

@@ -10,20 +10,24 @@ const PASOS = [
     d: "Con tu correo y una contraseña. Te enviamos un enlace para confirmar que el correo es tuyo: ahí es donde te llegará el libro.",
   },
   {
-    t: "Charlas con el librero",
-    d: `Un agente conversacional te pregunta por tus gustos, tu estado de ánimo y lo último que te enganchó. Cada conversación tiene un máximo de ${USER_MESSAGE_LIMIT} mensajes tuyos, así que al grano.`,
+    t: "Cuentas qué te gusta",
+    d: "Al registrarte respondes cuatro preguntas rápidas (géneros, qué buscas, idioma y longitud) para que el librero no empiece de cero. Puedes cambiarlas cuando quieras en tu perfil.",
+  },
+  {
+    t: "Charlas con el librero, escribiendo o hablando",
+    d: `Un agente conversacional, con voz si quieres, te pregunta por tus gustos, tu estado de ánimo y lo último que te enganchó. Cada conversación tiene un máximo de ${USER_MESSAGE_LIMIT} mensajes tuyos, así que al grano.`,
   },
   {
     t: "Buscamos en Open Library",
-    d: "Con lo que le cuentas, el librero busca en el catálogo abierto de Open Library y elige un libro que exista de verdad. Nunca se inventa títulos.",
+    d: "Con lo que le cuentas y tu perfil, el librero busca en el catálogo abierto de Open Library y elige libros que existan de verdad. Nunca se inventa títulos.",
   },
   {
-    t: "Te presentamos el libro envuelto",
-    d: "Ves tres pistas: el ambiente, el planteamiento y por qué encaja contigo. Sin título, autor, portada ni destripes. Si no te convence, pide otra propuesta.",
+    t: "Te presentamos tres libros envueltos",
+    d: "De cada uno ves tres pistas: el ambiente, el planteamiento y por qué encaja contigo. Sin título, autor, portada ni destripes. Si ninguno te convence, pide otra tanda.",
   },
   {
     t: "Aceptas la cita",
-    d: "Pulsas «Acepto la cita» y te llega un correo con el título, el autor, la portada y el enlace al libro en Open Library.",
+    d: "Eliges uno con «Acepto esta cita» y te llega un correo con el título, el autor, la portada y el enlace al libro en Open Library.",
   },
   {
     t: "Tu estantería",

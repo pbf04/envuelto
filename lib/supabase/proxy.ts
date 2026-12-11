@@ -1,7 +1,7 @@
 import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
 
-const PRIVATE_PREFIXES = ["/chat", "/estanteria"];
+const PRIVATE_PREFIXES = ["/chat", "/estanteria", "/bienvenida"];
 
 /** Refresca la sesión en cada petición y protege las páginas privadas. */
 export async function updateSession(request: NextRequest) {

@@ -19,11 +19,19 @@ const FAQ = [
   },
   {
     q: "¿Y si no me convencen las pistas?",
-    a: "Pulsa «Otra propuesta» y el librero te envolverá un libro distinto. No repetimos libros que ya te hayamos propuesto.",
+    a: "Pulsa «Otra tanda» y el librero te envolverá libros distintos. No repetimos libros que ya te hayamos propuesto.",
   },
   {
     q: "¿Las pistas pueden destripar el libro?",
     a: "No deberían. Las pistas nunca incluyen el título, el autor, los personajes ni el final, y lo comprobamos antes de enseñártelas.",
+  },
+  {
+    q: "¿Puedo hablar con el librero?",
+    a: "Sí. Pulsa el micrófono para hablarle y activa «Voz» para que te conteste en voz alta. Solo se usa el micrófono mientras lo mantienes encendido. También puedes escribir.",
+  },
+  {
+    q: "¿Cuántos libros me propone?",
+    a: "Una tanda de tres libros envueltos, cada uno con sus tres pistas. Eliges uno y te llega por correo. Los otros se quedan en tu estantería. Si ninguno te convence, pide otra tanda.",
   },
   {
     q: "¿Hay límite de mensajes?",

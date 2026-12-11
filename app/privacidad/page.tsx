@@ -44,7 +44,10 @@ export default function Privacidad() {
         <ul>
           <li>Supabase: autenticación y base de datos.</li>
           <li>Vercel: alojamiento de la web.</li>
-          <li>El proveedor del modelo de IA (Anthropic): procesa los mensajes de la conversación y tu perfil de lectura.</li>
+          <li>
+            Google (Gemini): es el modelo de IA que procesa los mensajes de la conversación y tu perfil de lectura. Usamos su capa gratuita, y Google
+            indica que en ella puede usar los datos enviados para mejorar sus productos, así que evita escribir datos personales en el chat.
+          </li>
           <li>ElevenLabs: convierte tu voz en texto y el texto del librero en voz, solo si usas la voz.</li>
           <li>Nuestro proveedor de correo (SMTP): envía los correos de confirmación y de revelación.</li>
           <li>Open Library solo recibe términos de búsqueda (temas o géneros), nunca tus datos personales.</li>

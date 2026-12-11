@@ -1,11 +1,17 @@
 import "server-only";
 import type { ChatMessage } from "@/lib/messages";
 
-// Modelo de IA llamado solo desde el servidor con AI_API_KEY (API de Anthropic).
-const API_URL = "https://api.anthropic.com/v1/messages";
-const MODEL = "claude-haiku-5-5";
+// Modelo de IA llamado solo desde el servidor con AI_API_KEY (API de Gemini, Google AI Studio).
+// El modelo se puede cambiar con la variable opcional GEMINI_MODEL sin tocar el código.
+const DEFAULT_MODEL = "gemini-3.5-flash-lite";
+const BASE = "https://generativelanguage.googleapis.com/v1beta/models";
 
 export class AIError extends Error {}
+
+type GeminiResponse = {
+  candidates?: { content?: { parts?: { text?: string; thought?: boolean }[] }; finishReason?: string }[];
+  promptFeedback?: { blockReason?: string };
+};
 
 export async function complete(opts: {
   system: string;
@@ -15,20 +21,22 @@ export async function complete(opts: {
 }): Promise<string> {
   const key = process.env.AI_API_KEY;
   if (!key) throw new AIError("Falta AI_API_KEY");
+  const model = process.env.GEMINI_MODEL || DEFAULT_MODEL;
 
-  const res = await fetch(API_URL, {
+  const res = await fetch(`${BASE}/${encodeURIComponent(model)}:generateContent`, {
     method: "POST",
-    headers: {
-      "content-type": "application/json",
-      "x-api-key": key,
-      "anthropic-version": "2023-06-01",
-    },
+    headers: { "content-type": "application/json", "x-goog-api-key": key },
     body: JSON.stringify({
-      model: MODEL,
-      max_tokens: opts.maxTokens ?? 500,
-      temperature: opts.temperature ?? 0.7,
-      system: opts.system,
-      messages: opts.messages,
+      systemInstruction: { parts: [{ text: opts.system }] },
+      contents: opts.messages.map((m) => ({
+        role: m.role === "assistant" ? "model" : "user",
+        parts: [{ text: m.content }],
+      })),
+      generationConfig: {
+        // Margen extra por si el modelo gasta tokens en razonar antes de responder
+        maxOutputTokens: (opts.maxTokens ?? 500) + 500,
+        temperature: opts.temperature ?? 0.7,
+      },
     }),
     signal: AbortSignal.timeout(45_000),
     cache: "no-store",
@@ -40,10 +48,12 @@ export async function complete(opts: {
     throw new AIError(`El modelo de IA respondió ${res.status}`);
   }
 
-  const data = (await res.json()) as { content?: { type: string; text?: string }[] };
-  const text = (data.content ?? [])
-    .filter((b) => b.type === "text")
-    .map((b) => b.text ?? "")
+  const data = (await res.json()) as GeminiResponse;
+  if (data.promptFeedback?.blockReason) throw new AIError(`Respuesta bloqueada: ${data.promptFeedback.blockReason}`);
+
+  const text = (data.candidates?.[0]?.content?.parts ?? [])
+    .filter((p) => !p.thought)
+    .map((p) => p.text ?? "")
     .join("")
     .trim();
   if (!text) throw new AIError("Respuesta vacía del modelo");

@@ -2,7 +2,7 @@
 
 Landing en español y para móvil: registro con confirmación por correo, un librero conversacional (IA), libros reales de Open Library envueltos en tres pistas, revelación por correo SMTP y «Mi estantería».
 
-Stack: Next.js 16 (App Router, TypeScript) · Supabase (Auth + Postgres con RLS) · nodemailer (SMTP propio) · API de Anthropic (modelo `claude-haiku-5-5`, en `lib/ai.ts`) · Vercel.
+Stack: Next.js 16 (App Router, TypeScript) · Supabase (Auth + Postgres con RLS) · nodemailer (SMTP propio) · API de Gemini de Google AI Studio (modelo `gemini-3.5-flash-lite`, en `lib/ai.ts`) · Vercel.
 
 ## Puesta en marcha
 
@@ -29,7 +29,8 @@ Stack: Next.js 16 (App Router, TypeScript) · Supabase (Auth + Postgres con RLS)
 | `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` | Cliente y servidor (públicas) |
 | `SUPABASE_SECRET_KEY` | Solo servidor (`lib/supabase/admin.ts`) |
 | `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS`, `SMTP_FROM` | Correo de revelación (`lib/mail.ts`). `SMTP_FROM` también da el correo de contacto del User-Agent de Open Library |
-| `AI_API_KEY` | Solo servidor (`lib/ai.ts`) |
+| `AI_API_KEY` | Solo servidor (`lib/ai.ts`): clave de Gemini de aistudio.google.com/apikey |
+| `GEMINI_MODEL` | Opcional: otro modelo de Gemini (por defecto `gemini-3.5-flash-lite`) |
 | `ELEVENLABS_API_KEY` | Solo servidor, **nueva**: voz del librero (`lib/voz.ts`). Sin ella la web funciona igual, sin voz |
 | `ELEVENLABS_VOICE_ID` | Opcional: otra voz de ElevenLabs |
 

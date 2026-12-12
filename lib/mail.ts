@@ -15,6 +15,11 @@ function transport() {
     host: SMTP_HOST,
     port,
     secure: port === 465,
+    requireTLS: port !== 465 && port !== 25,
+    // Tiempos máximos cortos: si el servidor de correo no responde, falla pronto y deja el motivo en el registro.
+    connectionTimeout: 10_000,
+    greetingTimeout: 10_000,
+    socketTimeout: 15_000,
     auth: { user: SMTP_USER, pass: SMTP_PASS },
   });
 }
